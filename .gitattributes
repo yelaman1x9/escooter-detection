@@ -1,0 +1,7 @@
+# Keep LF in the repo and in working copies. A CRLF Dockerfile can break the
+# backslash line continuations in RUN steps when built from a Windows clone.
+* text=auto eol=lf
+
+*.jpg binary
+*.png binary
+*.pt binary

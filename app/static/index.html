@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-scooter detection</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="head">
+        <h1>E-scooter detection</h1>
+        <p class="sub">
+          Open-vocabulary detection with YOLO-World — the classes below are plain
+          text prompts, so you can retarget the model without retraining it.
+        </p>
+        <p class="status" id="status" data-state="loading">checking model…</p>
+      </header>
+
+      <section class="panel">
+        <div class="field">
+          <label for="prompts">Classes to look for</label>
+          <input
+            id="prompts"
+            type="text"
+            spellcheck="false"
+            placeholder="electric scooter"
+          />
+          <p class="hint">
+            Comma separated, one colour each. Adding near-synonyms usually hurts
+            — they split confidence between classes.
+          </p>
+        </div>
+        <div class="field field--slim">
+          <label for="confidence">
+            Confidence <output id="confidence-out">0.10</output>
+          </label>
+          <input id="confidence" type="range" min="0.05" max="0.90" step="0.05" value="0.10" />
+          <p class="hint">
+            Real scooters usually score 0.15–0.40, so the default sits low.
+          </p>
+        </div>
+      </section>
+
+      <div
+        class="drop"
+        id="drop"
+        role="button"
+        tabindex="0"
+        aria-label="Choose or drop an image"
+      >
+        <input id="file" type="file" accept="image/*" hidden />
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="drop__icon">
+          <path
+            d="M12 16V4m0 0L8 8m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <p class="drop__title">Drop an image, paste, or click to browse</p>
+        <p class="hint" id="filename">JPEG, PNG, WebP · up to 15 MB</p>
+      </div>
+
+      <p class="error" id="error" hidden></p>
+
+      <section class="results" id="results" hidden>
+        <figure class="canvas">
+          <img id="output" alt="Uploaded image with detected e-scooters outlined" />
+        </figure>
+        <aside class="findings">
+          <div class="findings__head">
+            <h2 id="count">—</h2>
+            <button class="rerun" id="rerun" type="button">Re-run</button>
+          </div>
+          <ul class="list" id="list"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

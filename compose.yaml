@@ -1,0 +1,11 @@
+# Without this the project (and container names) inherit the folder name.
+name: escooter-detection
+
+services:
+  web:
+    build: .
+    image: escooter-detection
+    # Override the host port if 8000 is taken: PORT=8010 docker compose up
+    ports:
+      - "${PORT:-8000}:8000"
+    restart: unless-stopped
